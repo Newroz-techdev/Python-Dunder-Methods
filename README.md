@@ -1,16 +1,10 @@
-### Definition
+Definition
+Python magic (dunder) methods are special methods with double underscores __ that enable operator overloading and custom object behavior We all know that all python types (int, float, str, tuple, list etc...) are actually class which extends object. All classes in python implicitly (indirectly) extends object class If I want to change the behavior of int class type I can override any method but first I need to know what attribute and method I have in int print(dir(int))
 
-Python magic (dunder) methods are special methods with double underscores __ that enable operator overloading and custom object behavior
-We all know that all python types (int, float, str, tuple, list etc...) are actually class which extends object. All classes in python implicitly (indirectly)
-extends object class 
-If I want to change the behavior of int class type I can override any method but first I need to know what attribute and method I have in int 
->> print(dir(int))
+['abs', 'add', 'and', 'bool', 'ceil', 'class', 'delattr', 'dir', 'divmod', 'doc', 'eq', 'float', 'floor', 'floordiv', 'format', 'ge', 'getattribute', 'getnewargs', 'getstate', 'gt', 'hash', 'index', 'init', 'init_subclass', 'int', 'invert', 'le', 'lshift', 'lt', 'mod', 'mul', 'ne', 'neg', 'new', 'or', 'pos', 'pow', 'radd', 'rand', 'rdivmod', 'reduce', 'reduce_ex', 'repr', 'rfloordiv', 'rlshift', 'rmod', 'rmul', 'ror', 'round', 'rpow', 'rrshift', 'rshift', 'rsub', 'rtruediv', 'rxor', 'setattr', 'sizeof', 'str', 'sub', 'subclasshook', 'truediv', 'trunc', 'xor', 'as_integer_ratio', 'bit_count', 'bit_length', 'conjugate', 'denominator', 'from_bytes', 'imag', 'is_integer', 'numerator', 'real', 'to_bytes']
 
-['__abs__', '__add__', '__and__', '__bool__', '__ceil__', '__class__', '__delattr__', '__dir__', '__divmod__', '__doc__', '__eq__', '__float__', '__floor__', '__floordiv__', '__format__', '__ge__', '__getattribute__', '__getnewargs__', '__getstate__', '__gt__', '__hash__', '__index__', '__init__', '__init_subclass__', '__int__', '__invert__', '__le__', '__lshift__', '__lt__', '__mod__', '__mul__', '__ne__', '__neg__', '__new__', '__or__', '__pos__', '__pow__', '__radd__', '__rand__', '__rdivmod__', '__reduce__', '__reduce_ex__', '__repr__', '__rfloordiv__', '__rlshift__', '__rmod__', '__rmul__', '__ror__', '__round__', '__rpow__', '__rrshift__', '__rshift__', '__rsub__', '__rtruediv__', '__rxor__', '__setattr__', '__sizeof__', '__str__', '__sub__', '__subclasshook__', '__truediv__', '__trunc__', '__xor__', 'as_integer_ratio', 'bit_count', 'bit_length', 'conjugate', 'denominator', 'from_bytes', 'imag', 'is_integer', 'numerator', 'real', 'to_bytes']
+Now I would like to override add in int so I extend the int class as below and implement my own add (Dunder) method
 
-Now I would like to override add in int  so I extend the int class as below and implement my own __add__ (Dunder) method
-
-```
 class MyInt(int):
     def __add__(self, other):
         return super().__add__(other) + 1
@@ -23,16 +17,10 @@ print(x + y)  # Output: 16 # You can see that it added 1 to the result of the ad
               # I have overridden the __add__ method
 print(abs(x))  # Output: 0 # You can see that it returned 0 instead of the absolute value of x, which is 5. I have overridden the __abs__ method
 
-# The abs(x) function is a built-in function in Python that returns the absolute value of a number. When you call abs(x), 
-# it will check if the class of x has an __abs__ #method defined, and if it does, it will call that method to get the absolute value. 
-# In this case, since we have overridden the __abs__ method in the MyInt class to return  0, when we call abs(x), it will return 0 instead of the actual absolute value of x.
+The abs(x) function is a built-in function in Python that returns the absolute value of a number. When you call abs(x), it will check if the class of x has an abs #method defined, and if it does, it will call that method to get the absolute value. In this case, since we have overridden the abs method in the MyInt class to return 0, when we call abs(x), it will return 0 instead of the actual absolute value of x.
 
-```
+Example of source code for int datatype class just to show the Dunder methods You see the "..." or the Ellipsis which means the code can compile and will be completed later
 
-Example of source code for int datatype class  just to show the Dunder methods 
-You see the "..." or the Ellipsis which means the code can compile and will be completed later
-
-```
 class int:
     @overload
     def __new__(cls, x: ConvertibleToInt = 0, /) -> Self: ...
@@ -110,16 +98,9 @@ class int:
     def __index__(self) -> int: ...
     def __format__(self, format_spec: str, /) -> str: ...
 
-    ```
+In java we all know all classes extends Object class so I can override the hashCode or the equal method in java as well.
 
-In java we all know all classes extends Object class 
-so I can override the hashCode or  the equal method in java as well. 
-## Newroz Give an example of a java class which overirde equal with a .md code formatter as above 
-In python we can do the same but also we have dunder methods for already defined classes or class types so we can override them
-see this as an example  https://www.geeksforgeeks.org/java/overriding-equals-method-in-java/
-
-
-```
+// JAVA CODE 
 class Person {
     private String name;
 
@@ -158,45 +139,21 @@ public class Main {
         }
     }
 }
-```
-## Newroz: see how the .md file formatter works 
-visit https://markdownlivepreview.com/ 
-see tutorial https://www.geeksforgeeks.org/html/introduction-to-markdown/
-Markdown is a tool used to write README files in a clean and readable way. It helps us format text and code in and organized way
+In python we can do the same but also we have dunder methods for already defined classes or class types so we can override them
 
+I want all my datetime.str() to return differently to the default. Is it ok to simply inherit and overwrite the method?
 
-
-## Newroz show in python who to extends str class and override the __eq__ method  to make it clear
-From stackoverflow i found this question
-
-3
-
-In my app, I want all my datetime.__str__() to return differently to the default. Is it ok to simply inherit and overwrite the method?
-
-class datetime(datetime): 
-    def __str__(self):
-        return self.strftime('%d-%m-%y %H:%M:%S')
-Any advice would be great.
-
-He write class name wrong  
-class MyDateTime(datetime):
-
-    def __str__(self):
-        return self.strftime("%d-%m-%y %H:%M:%S")
-# ## # ## # ##  # ## #
-The right code 
 from datetime import datetime
 
-class MyDateTime(datetime):#class inherts from  datetime
+class MyDateTime(datetime):#class inherits from  datetime
     def __str__(self):
-        return self.strftime("%d-%m-%y %H:%M:%S") #strtime:convert datetime to string
+        return self.strftime("%d-%m-%y %H:%M:%S") #strftime:convert datetime to string
 
 d = MyDateTime.now()
 print(d)
+I want to override equal method in str class
 
-
-#Example --2--
-class CaseInsensitiveStr(str):
+class CaseInsensitiveStr(str): 
 
     def __eq__(self, other: object) -> bool:
         # Check if the other object is an instance of str or its subclasses
@@ -204,12 +161,10 @@ class CaseInsensitiveStr(str):
             # Compare both strings in lowercase
             return self.lower() == other.lower()
         
-        # Return NotImplemented if the types cannot be compared
+        #Return NotImplemented if the types cannot be compared
         return NotImplemented
 
 
-
-# Create instances of our custom class
 string1 = CaseInsensitiveStr("Python")
 string2 = CaseInsensitiveStr("PYTHON")
 string3 = CaseInsensitiveStr("Java")
@@ -220,8 +175,5 @@ print(f"'{string1}' == 'python':", string1 == "python")
 
 print(f"'{string1}' == '{string3}':", string1 == string3)
 
-# Test inheritance (True) - It still behaves like a normal string
 print(f"Is instance of str:", isinstance(string1, str))
 print(f"Uppercase method test:", string1.upper())
-
-https://www.geeksforgeeks.org/python/dunder-magic-methods-python/
