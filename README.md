@@ -1,10 +1,26 @@
-Definition
-Python magic (dunder) methods are special methods with double underscores __ that enable operator overloading and custom object behavior We all know that all python types (int, float, str, tuple, list etc...) are actually class which extends object. All classes in python implicitly (indirectly) extends object class If I want to change the behavior of int class type I can override any method but first I need to know what attribute and method I have in int print(dir(int))
 
-['abs', 'add', 'and', 'bool', 'ceil', 'class', 'delattr', 'dir', 'divmod', 'doc', 'eq', 'float', 'floor', 'floordiv', 'format', 'ge', 'getattribute', 'getnewargs', 'getstate', 'gt', 'hash', 'index', 'init', 'init_subclass', 'int', 'invert', 'le', 'lshift', 'lt', 'mod', 'mul', 'ne', 'neg', 'new', 'or', 'pos', 'pow', 'radd', 'rand', 'rdivmod', 'reduce', 'reduce_ex', 'repr', 'rfloordiv', 'rlshift', 'rmod', 'rmul', 'ror', 'round', 'rpow', 'rrshift', 'rshift', 'rsub', 'rtruediv', 'rxor', 'setattr', 'sizeof', 'str', 'sub', 'subclasshook', 'truediv', 'trunc', 'xor', 'as_integer_ratio', 'bit_count', 'bit_length', 'conjugate', 'denominator', 'from_bytes', 'imag', 'is_integer', 'numerator', 'real', 'to_bytes']
+#  Python Dunder Methods
+
+### Definition
+Python magic (dunder) methods are special methods with double underscores __ that enable operator overloading and custom object behavior We all know that all python types (int, float, str, tuple, list etc...) are actually class which extends object. All classes in python implicitly (indirectly) extends object class If I want to change the behavior of int class type I can override any method but first I need to know what attribute and method I have in int print(dir(int)).
+
+---
+
+
+``` print(dir(int)) ```
+
+
+**['abs', 'add', 'and', 'bool', 'ceil', 'class', 'delattr', 'dir', 'divmod', 'doc', 'eq', 'float', 'floor', 'floordiv', 'format', 'ge', 'getattribute', 'getnewargs', 'getstate', 'gt', 'hash', 'index', 'init', 'init_subclass', 'int', 'invert', 'le', 'lshift', 'lt', 'mod', 'mul', 'ne', 'neg', 'new', 'or', 'pos', 'pow', 'radd', 'rand', 'rdivmod', 'reduce', 'reduce_ex', 'repr', 'rfloordiv', 'rlshift', 'rmod', 'rmul', 'ror', 'round', 'rpow', 'rrshift', 'rshift', 'rsub', 'rtruediv', 'rxor', 'setattr', 'sizeof', 'str', 'sub', 'subclasshook', 'truediv', 'trunc', 'xor'**, 'as_integer_ratio', 'bit_count', 'bit_length', 'conjugate', 'denominator', 'from_bytes', 'imag', 'is_integer', 'numerator', 'real', 'to_bytes']
+
+
+
+---
 
 Now I would like to override add in int so I extend the int class as below and implement my own add (Dunder) method
 
+
+
+```Python
 class MyInt(int):
     def __add__(self, other):
         return super().__add__(other) + 1
@@ -15,12 +31,17 @@ x = MyInt(5)
 y = MyInt(10)
 print(x + y)  # Output: 16 # You can see that it added 1 to the result of the addition of x and y, which is 15, so the final result is 16.
               # I have overridden the __add__ method
-print(abs(x))  # Output: 0 # You can see that it returned 0 instead of the absolute value of x, which is 5. I have overridden the __abs__ method
+print(abs(x))  # Output: 0 # You can see that it returned 0 instead of the absolute value of x, which is 
+```
+
+
+5. I have overridden the __abs__ method
 
 The abs(x) function is a built-in function in Python that returns the absolute value of a number. When you call abs(x), it will check if the class of x has an abs #method defined, and if it does, it will call that method to get the absolute value. In this case, since we have overridden the abs method in the MyInt class to return 0, when we call abs(x), it will return 0 instead of the actual absolute value of x.
 
 Example of source code for int datatype class just to show the Dunder methods You see the "..." or the Ellipsis which means the code can compile and will be completed later
 
+```python
 class int:
     @overload
     def __new__(cls, x: ConvertibleToInt = 0, /) -> Self: ...
@@ -95,11 +116,13 @@ class int:
     def __abs__(self) -> int: ...
     def __hash__(self) -> int: ...
     def __bool__(self) -> bool: ...
-    def __index__(self) -> int: ...
-    def __format__(self, format_spec: str, /) -> str: ...
+    def __index__(self) -> int: ... 
+```
 
 In java we all know all classes extends Object class so I can override the hashCode or the equal method in java as well.
 
+
+```Java
 // JAVA CODE 
 class Person {
     private String name;
@@ -139,6 +162,8 @@ public class Main {
         }
     }
 }
+
+```
 In python we can do the same but also we have dunder methods for already defined classes or class types so we can override them
 
 I want all my datetime.str() to return differently to the default. Is it ok to simply inherit and overwrite the method?
@@ -153,6 +178,8 @@ d = MyDateTime.now()
 print(d)
 I want to override equal method in str class
 
+
+```Java
 class CaseInsensitiveStr(str): 
 
     def __eq__(self, other: object) -> bool:
@@ -177,3 +204,7 @@ print(f"'{string1}' == '{string3}':", string1 == string3)
 
 print(f"Is instance of str:", isinstance(string1, str))
 print(f"Uppercase method test:", string1.upper())
+```
+
+### Reference 
+[Dunder Methods](https://www.geeksforgeeks.org/python/dunder-magic-methods-python/)
