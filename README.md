@@ -34,12 +34,13 @@ print(x + y)  # Output: 16 # You can see that it added 1 to the result of the ad
 print(abs(x))  # Output: 0 # You can see that it returned 0 instead of the absolute value of x, which is 
 ```
 
+The abs(x) function is a built-in function in Python that returns the absolute value of a number. When you call abs(x), 
+it will check if the class of x has an __abs__ #method defined, and if it does, it will call that method to get the absolute value. 
+In this case, since we have overridden the __abs__ method in the MyInt class to return  0, when we call abs(x), it will return 0 instead of the actual absolute value of x.
 
-5. I have overridden the __abs__ method
+Example of source code for int datatype class  just to show the Dunder methods 
+You see the "..." or the Ellipsis which means the code can compile and will be completed later
 
-The abs(x) function is a built-in function in Python that returns the absolute value of a number. When you call abs(x), it will check if the class of x has an abs #method defined, and if it does, it will call that method to get the absolute value. In this case, since we have overridden the abs method in the MyInt class to return 0, when we call abs(x), it will return 0 instead of the actual absolute value of x.
-
-Example of source code for int datatype class just to show the Dunder methods You see the "..." or the Ellipsis which means the code can compile and will be completed later
 
 ```python
 class int:
