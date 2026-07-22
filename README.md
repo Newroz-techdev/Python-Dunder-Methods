@@ -165,10 +165,7 @@ public class Main {
 }
 
 ```
-In python we can do the same but also we have dunder methods for already defined classes or class types so we can override them
-
-I want all my datetime.str() to return differently to the default. Is it ok to simply inherit and overwrite the method?
-
+```
 from datetime import datetime
 
 class MyDateTime(datetime):#class inherits from  datetime
@@ -177,7 +174,9 @@ class MyDateTime(datetime):#class inherits from  datetime
 
 d = MyDateTime.now()
 print(d)
-I want to override equal method in str class
+```
+
+I want to override equal method in **str** class
 
 
 ```Java
